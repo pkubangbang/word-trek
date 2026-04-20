@@ -1,0 +1,37 @@
+{
+  "name": "word-trek",
+  "version": "0.1.0",
+  "description": "Navigate the cosmos of language, one token at a time - A 3D LLM token prediction game",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "llm",
+    "game",
+    "three.js",
+    "webllm",
+    "token-prediction",
+    "language-learning",
+    "3d"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.78",
+    "three": "^0.164.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/three": "^0.164.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

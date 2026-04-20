@@ -1,0 +1,607 @@
+/**
+ * Word-Trek: Game UI Styles
+ * 
+ * Styles for HUD overlay, wormhole map, and game controls.
+ * Using CSS custom properties for theming and maintainability.
+ */
+
+/* ============================================================================
+   CSS Custom Properties (Theme)
+   ============================================================================ */
+
+:root {
+  /* Colors */
+  --color-bg: rgba(10, 10, 26, 0.9);
+  --color-bg-light: rgba(20, 20, 40, 0.85);
+  --color-text: #e2e8f0;
+  --color-text-dim: #94a3b8;
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+  
+  /* Temperature colors */
+  --temp-cold: #60a5fa;
+  --temp-warm: #4ade80;
+  --temp-hot: #f87171;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* Z-index layers */
+  --z-hud: 100;
+  --z-modal-backdrop: 200;
+  --z-modal: 210;
+  --z-tooltip: 300;
+}
+
+/* ============================================================================
+   HUD Overlay (Main Game UI)
+   ============================================================================ */
+
+.game-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: var(--z-hud);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.game-hud > * {
+  pointer-events: auto;
+}
+
+/* Temperature Display */
+.hud-temperature {
+  position: absolute;
+  top: var(--spacing-lg);
+  left: var(--spacing-lg);
+  background: var(--color-bg);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  min-width: 180px;
+}
+
+.temp-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-text-dim);
+  margin-bottom: var(--spacing-xs);
+}
+
+.temp-value-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.temp-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.temp-fill {
+  height: 100%;
+  width: 50%;
+  background: var(--temp-warm);
+  transition: width var(--transition-fast), background-color var(--transition-fast);
+  border-radius: 4px;
+}
+
+.temp-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  min-width: 50px;
+  text-align: right;
+}
+
+.temp-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-xs);
+  font-size: 12px;
+}
+
+.temp-pulse {
+  animation: tempPulse 300ms ease-out;
+}
+
+@keyframes tempPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Score Display */
+.hud-score {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: var(--color-bg);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-text-dim);
+}
+
+.score-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.score-pop {
+  animation: scorePop 200ms ease-out;
+}
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Generated Text Display */
+.hud-text {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: var(--color-bg);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.text-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.text-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-text-dim);
+}
+
+.text-content {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  max-height: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--transition-fast);
+}
+
+.text-highlight {
+  animation: textFlash 500ms ease-out;
+}
+
+@keyframes textFlash {
+  0% { color: var(--color-success); }
+  100% { color: var(--color-text); }
+}
+
+/* FPS Counter */
+.hud-fps {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: var(--color-bg);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-success);
+}
+
+#fps-value {
+  font-weight: 700;
+}
+
+/* ============================================================================
+   Wormhole Map Modal
+   ============================================================================ */
+
+.wormhole-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal-backdrop);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+  font-family: var(--font-sans);
+}
+
+.wormhole-modal-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wormhole-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 26, 0.85);
+  backdrop-filter: blur(5px);
+}
+
+.wormhole-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: var(--color-bg-light);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  max-width: 600px;
+  width: 90%;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transition: transform var(--transition-normal);
+}
+
+.wormhole-modal-visible .wormhole-content {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.wormhole-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.wormhole-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-warning);
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+.wormhole-subtitle {
+  font-size: 14px;
+  color: var(--color-text-dim);
+  margin: var(--spacing-sm) 0 0;
+}
+
+/* Map Container */
+.wormhole-map-container {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.wormhole-map-svg {
+  width: 100%;
+  height: 200px;
+}
+
+/* Branch node styling (SVG) */
+.branch-node .node-rect {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  transition: fill var(--transition-fast), stroke var(--transition-fast);
+}
+
+.branch-node .node-rect.current {
+  fill: rgba(99, 102, 241, 0.3);
+  stroke: var(--color-success);
+}
+
+.branch-node .node-rect.destination {
+  stroke: var(--color-warning);
+  cursor: pointer;
+}
+
+.branch-node .node-rect.destination:hover {
+  fill: rgba(245, 158, 11, 0.2);
+}
+
+.branch-node .node-text {
+  fill: var(--color-text);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.branch-line {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 5, 5;
+  opacity: 0.5;
+}
+
+/* Destinations */
+.wormhole-destinations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.wormhole-destination {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  background: rgba(99, 102, 241, 0.1);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.wormhole-destination:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: var(--color-accent);
+}
+
+.wormhole-destination.selected {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--color-warning);
+}
+
+.destination-icon {
+  font-size: 24px;
+}
+
+.destination-label {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.destination-preview {
+  font-size: 12px;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+/* Footer */
+.wormhole-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wormhole-hint {
+  font-size: 12px;
+  color: var(--color-text-dim);
+}
+
+.wormhole-cancel {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all var(--transition-fast);
+}
+
+.wormhole-cancel:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+/* ============================================================================
+   Controls Hints
+   ============================================================================ */
+
+.controls-hint {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-bg);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+.controls-hint kbd {
+  display: inline-block;
+  background: rgba(99, 102, 241, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  margin: 0 2px;
+}
+
+/* ============================================================================
+   Animations
+   ============================================================================ */
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slide In */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(99, 102, 241, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+  }
+}
+
+/* Spin (for loading) */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Scale pop */
+@keyframes scalePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================================================
+   Utility Classes
+   ============================================================================ */
+
+.fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.slide-in {
+  animation: slideIn var(--transition-normal) forwards;
+}
+
+.glow {
+  animation: glowPulse 2s infinite;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+/* ============================================================================
+   Responsive Adjustments
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .hud-temperature,
+  .hud-score {
+    padding: var(--spacing-sm);
+  }
+  
+  .temp-value,
+  .score-value {
+    font-size: 18px;
+  }
+  
+  .hud-text {
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .text-content {
+    font-size: 14px;
+  }
+  
+  .wormhole-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .wormhole-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hud-score {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .wormhole-destination {
+    padding: var(--spacing-sm);
+  }
+  
+  .controls-hint {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   Print Styles (hide HUD for screenshots)
+   ============================================================================ */
+
+@media print {
+  .game-hud,
+  .wormhole-modal {
+    display: none;
+  }
+}

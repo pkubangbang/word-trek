@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a15"/>
+      <stop offset="50%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#0f0f23"/>
+    </linearGradient>
+    
+    <!-- Victory glow -->
+    <radialGradient id="victoryGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0.4"/>
+      <stop offset="30%" style="stop-color:#8b5cf6;stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Star glow -->
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffd700"/>
+      <stop offset="50%" style="stop-color:#ffaa00"/>
+      <stop offset="100%" style="stop-color:#ff6600;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Glow filters -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="intenseGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#bgGradient)"/>
+  
+  <!-- Stars background -->
+  <circle cx="50" cy="40" r="1" fill="#ffffff" opacity="0.4"/>
+  <circle cx="120" cy="25" r="0.8" fill="#ffffff" opacity="0.3"/>
+  <circle cx="200" cy="35" r="1.2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="280" cy="20" r="0.8" fill="#ffffff" opacity="0.4"/>
+  <circle cx="350" cy="50" r="1" fill="#ffffff" opacity="0.3"/>
+  <circle cx="30" cy="100" r="0.8" fill="#ffffff" opacity="0.4"/>
+  <circle cx="370" cy="120" r="1" fill="#ffffff" opacity="0.3"/>
+  <circle cx="60" cy="200" r="0.8" fill="#ffffff" opacity="0.4"/>
+  <circle cx="340" cy="250" r="1" fill="#ffffff" opacity="0.3"/>
+  
+  <!-- Victory glow effect -->
+  <ellipse cx="200" cy="100" rx="150" ry="80" fill="url(#victoryGlow)" filter="url(#intenseGlow)"/>
+  
+  <!-- Sparkle particles -->
+  <circle cx="130" cy="70" r="2" fill="#00ffff" opacity="0.6" filter="url(#glow)"/>
+  <circle cx="270" cy="80" r="1.5" fill="#00ffff" opacity="0.5" filter="url(#glow)"/>
+  <circle cx="150" cy="110" r="1.8" fill="#8b5cf6" opacity="0.6" filter="url(#glow)"/>
+  <circle cx="250" cy="100" r="1.2" fill="#00ffff" opacity="0.5" filter="url(#glow)"/>
+  <circle cx="180" cy="60" r="1" fill="#ffd700" opacity="0.7" filter="url(#glow)"/>
+  <circle cx="220" cy="65" r="1.5" fill="#ffd700" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- Main "MISSION COMPLETE" text -->
+  <text x="200" y="105" font-family="Arial, sans-serif" font-size="36" font-weight="bold" 
+        fill="none" stroke="#00ffff" stroke-width="2" text-anchor="middle" filter="url(#intenseGlow)">MISSION</text>
+  <text x="200" y="145" font-family="Arial, sans-serif" font-size="36" font-weight="bold" 
+        fill="none" stroke="#00ffff" stroke-width="2" text-anchor="middle" filter="url(#intenseGlow)">COMPLETE</text>
+  <text x="200" y="105" font-family="Arial, sans-serif" font-size="36" font-weight="bold" 
+        fill="#ffffff" text-anchor="middle" opacity="0.95">MISSION</text>
+  <text x="200" y="145" font-family="Arial, sans-serif" font-size="36" font-weight="bold" 
+        fill="#ffffff" text-anchor="middle" opacity="0.95">COMPLETE</text>
+  
+  <!-- Stars achievement -->
+  <g transform="translate(140, 165)">
+    <!-- Star 1 -->
+    <polygon points="20,0 23,12 35,12 25,20 28,32 20,25 12,32 15,20 5,12 17,12" 
+             fill="url(#starGlow)" stroke="#ffd700" stroke-width="1" filter="url(#glow)"/>
+    <polygon points="20,5 22,12 30,12 24,17 26,25 20,20 14,25 16,17 10,12 18,12" 
+             fill="#ffffff" opacity="0.4"/>
+    
+    <!-- Star 2 -->
+    <polygon points="60,0 63,12 75,12 65,20 68,32 60,25 52,32 55,20 45,12 57,12" 
+             fill="url(#starGlow)" stroke="#ffd700" stroke-width="1" filter="url(#glow)"/>
+    <polygon points="60,5 62,12 70,12 64,17 66,25 60,20 54,25 56,17 50,12 58,12" 
+             fill="#ffffff" opacity="0.4"/>
+    
+    <!-- Star 3 -->
+    <polygon points="100,0 103,12 115,12 105,20 108,32 100,25 92,32 95,20 85,12 97,12" 
+             fill="url(#starGlow)" stroke="#ffd700" stroke-width="1" filter="url(#glow)"/>
+    <polygon points="100,5 102,12 110,12 104,17 106,25 100,20 94,25 96,17 90,12 98,12" 
+             fill="#ffffff" opacity="0.4"/>
+  </g>
+  
+  <!-- Stats panel background -->
+  <rect x="120" y="210" width="160" height="60" rx="8" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1" opacity="0.8"/>
+  
+  <!-- Stats labels -->
+  <text x="145" y="232" font-family="Arial, sans-serif" font-size="11" fill="#00d4ff" opacity="0.8">DISTANCE:</text>
+  <text x="145" y="255" font-family="Arial, sans-serif" font-size="11" fill="#00d4ff" opacity="0.8">TOKENS:</text>
+  
+  <!-- Stats values (placeholder) -->
+  <text x="280" y="232" font-family="Arial, sans-serif" font-size="11" fill="#ffd700" text-anchor="end">---</text>
+  <text x="280" y="255" font-family="Arial, sans-serif" font-size="11" fill="#ffd700" text-anchor="end">---</text>
+  
+  <!-- Divider line -->
+  <line x1="140" y1="238" x2="280" y2="238" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+  
+  <!-- Bottom decoration -->
+  <line x1="80" y1="285" x2="320" y2="285" stroke="#00ffff" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Corner decorations -->
+  <path d="M20 30 L40 30 L40 35 L25 35 L25 50 L20 50 Z" fill="#00d4ff" opacity="0.4"/>
+  <path d="M380 30 L360 30 L360 35 L375 35 L375 50 L380 50 Z" fill="#00d4ff" opacity="0.4"/>
+</svg>

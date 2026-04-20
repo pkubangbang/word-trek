@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <!-- Shield gradient -->
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="50%" style="stop-color:#1d4ed8"/>
+      <stop offset="100%" style="stop-color:#1e40af"/>
+    </linearGradient>
+    
+    <!-- Shield glow -->
+    <radialGradient id="shieldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Inner glow -->
+    <radialGradient id="innerGlow" cx="50%" cy="40%" r="40%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Energy pulse -->
+    <linearGradient id="energyPulse" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#00d4ff;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#00ffff;stop-opacity:0"/>
+    </linearGradient>
+    
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer glow -->
+  <ellipse cx="40" cy="40" rx="35" ry="38" fill="url(#shieldGlow)" filter="url(#softGlow)"/>
+  
+  <!-- Main shield shape -->
+  <path d="M40 8 L65 18 L65 40 C65 55 55 68 40 74 C25 68 15 55 15 40 L15 18 Z" 
+        fill="url(#shieldGradient)" stroke="#60a5fa" stroke-width="2"/>
+  
+  <!-- Inner shield glow -->
+  <path d="M40 14 L60 22 L60 40 C60 52 52 62 40 68 C28 62 20 52 20 40 L20 22 Z" 
+        fill="url(#innerGlow)"/>
+  
+  <!-- Shield border highlight -->
+  <path d="M40 10 L63 19 L63 40 C63 53 54 65 40 71 C26 65 17 53 17 40 L17 19 Z" 
+        fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- Energy pulse lines -->
+  <path d="M25 25 L40 35 L55 25" fill="none" stroke="url(#energyPulse)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 45 L40 55 L55 45" fill="none" stroke="url(#energyPulse)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  
+  <!-- Center emblem - cross/plus for protection -->
+  <rect x="37" y="32" width="6" height="16" rx="2" fill="#ffffff" opacity="0.9"/>
+  <rect x="32" y="37" width="16" height="6" rx="2" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Highlight spots -->
+  <circle cx="28" cy="22" r="2" fill="#ffffff" opacity="0.4"/>
+  <circle cx="52" cy="22" r="2" fill="#ffffff" opacity="0.4"/>
+  
+  <!-- Bottom energy dots -->
+  <circle cx="30" cy="60" r="2" fill="#00ffff" filter="url(#glow)" opacity="0.8"/>
+  <circle cx="50" cy="60" r="2" fill="#00ffff" filter="url(#glow)" opacity="0.8"/>
+  
+  <!-- Top energy dots -->
+  <circle cx="40" cy="15" r="1.5" fill="#00ffff" filter="url(#glow)" opacity="0.9"/>
+</svg>

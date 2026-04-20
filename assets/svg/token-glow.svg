@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60">
+  <defs>
+    <!-- Main glow gradient -->
+    <radialGradient id="mainGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1"/>
+      <stop offset="30%" style="stop-color:#00d4ff;stop-opacity:0.7"/>
+      <stop offset="60%" style="stop-color:#8b5cf6;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Inner glow -->
+    <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9"/>
+      <stop offset="40%" style="stop-color:#00ffff;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Outer aura -->
+    <radialGradient id="outerAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.3"/>
+      <stop offset="70%" style="stop-color:#8b5cf6;stop-opacity:0.1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Edge shimmer -->
+    <linearGradient id="edgeShimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0"/>
+      <stop offset="25%" style="stop-color:#ffffff;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#00ffff;stop-opacity:0.5"/>
+      <stop offset="75%" style="stop-color:#ffffff;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#00ffff;stop-opacity:0"/>
+    </linearGradient>
+    
+    <!-- Glow filters -->
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="intenseGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Animated particles (static representation) -->
+    <radialGradient id="particleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Outermost aura layer -->
+  <ellipse cx="60" cy="30" rx="55" ry="28" fill="url(#outerAura)" filter="url(#intenseGlow)"/>
+  
+  <!-- Main glow field -->
+  <ellipse cx="60" cy="30" rx="45" ry="22" fill="url(#mainGlow)" filter="url(#softGlow)"/>
+  
+  <!-- Core glow -->
+  <ellipse cx="60" cy="30" rx="35" ry="17" fill="url(#innerGlow)"/>
+  
+  <!-- Bright center -->
+  <ellipse cx="60" cy="30" rx="25" ry="12" fill="none" stroke="url(#edgeShimmer)" stroke-width="2"/>
+  
+  <!-- Shimmer highlights -->
+  <ellipse cx="60" cy="30" rx="38" ry="18" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.4" stroke-dasharray="8,4"/>
+  
+  <!-- Sparkle particles -->
+  <circle cx="30" cy="20" r="1.5" fill="url(#particleGlow)" opacity="0.8"/>
+  <circle cx="90" cy="25" r="1" fill="url(#particleGlow)" opacity="0.6"/>
+  <circle cx="45" cy="40" r="1.2" fill="url(#particleGlow)" opacity="0.7"/>
+  <circle cx="75" cy="18" r="0.8" fill="url(#particleGlow)" opacity="0.9"/>
+  <circle cx="60" cy="45" r="1" fill="url(#particleGlow)" opacity="0.5"/>
+  
+  <!-- Energy waves (decorative lines) -->
+  <path d="M20 30 Q35 20 50 30" fill="none" stroke="#00ffff" stroke-width="0.5" opacity="0.3"/>
+  <path d="M70 30 Q85 40 100 30" fill="none" stroke="#00ffff" stroke-width="0.5" opacity="0.3"/>
+  
+  <!-- Inner bright spot -->
+  <ellipse cx="60" cy="28" rx="15" ry="7" fill="#ffffff" opacity="0.15"/>
+</svg>

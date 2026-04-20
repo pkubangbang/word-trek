@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- Outer ring gradient -->
+    <radialGradient id="outerRing" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" style="stop-color:#1a1a2e"/>
+      <stop offset="85%" style="stop-color:#4c1d95"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </radialGradient>
+    
+    <!-- Middle swirl gradient -->
+    <radialGradient id="middleSwirl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#0f0f23"/>
+      <stop offset="40%" style="stop-color:#1e1b4b"/>
+      <stop offset="70%" style="stop-color:#4c1d95"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </radialGradient>
+    
+    <!-- Inner vortex -->
+    <radialGradient id="innerVortex" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#000000"/>
+      <stop offset="30%" style="stop-color:#0a0a15"/>
+      <stop offset="60%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </radialGradient>
+    
+    <!-- Energy stream gradient -->
+    <linearGradient id="energyStream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffff"/>
+      <stop offset="50%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#00d4ff"/>
+    </linearGradient>
+    
+    <!-- Core glow -->
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9"/>
+      <stop offset="20%" style="stop-color:#00ffff;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Glow filter -->
+    <filter id="portalGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="intenseGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Star particle gradient -->
+    <radialGradient id="starParticle" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#00ffff;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Background space -->
+  <rect width="200" height="200" fill="#0a0a15"/>
+  
+  <!-- Outermost glow ring -->
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#8b5cf6" stroke-width="3" opacity="0.3" filter="url(#intenseGlow)"/>
+  
+  <!-- Outer ring -->
+  <circle cx="100" cy="100" r="85" fill="url(#outerRing)" stroke="#6366f1" stroke-width="2"/>
+  
+  <!-- Swirling layers -->
+  <circle cx="100" cy="100" r="75" fill="url(#middleSwirl)"/>
+  
+  <!-- Spiral arms - outer -->
+  <path d="M100 100 Q130 70 160 80 Q180 100 160 130 Q130 150 100 120" 
+        fill="none" stroke="url(#energyStream)" stroke-width="4" opacity="0.4" filter="url(#portalGlow)"/>
+  <path d="M100 100 Q70 130 40 120 Q20 100 40 70 Q70 50 100 80" 
+        fill="none" stroke="url(#energyStream)" stroke-width="4" opacity="0.4" filter="url(#portalGlow)"/>
+  
+  <!-- Middle ring -->
+  <circle cx="100" cy="100" r="55" fill="url(#innerVortex)" stroke="#4c1d95" stroke-width="1.5"/>
+  
+  <!-- Spiral arms - inner -->
+  <path d="M100 100 Q115 80 135 90 Q145 105 130 115 Q110 125 100 105" 
+        fill="none" stroke="#00d4ff" stroke-width="3" opacity="0.6" filter="url(#portalGlow)"/>
+  <path d="M100 100 Q85 120 65 110 Q55 95 70 85 Q90 75 100 95" 
+        fill="none" stroke="#00d4ff" stroke-width="3" opacity="0.6" filter="url(#portalGlow)"/>
+  
+  <!-- Inner ring -->
+  <circle cx="100" cy="100" r="35" fill="url(#innerVortex)" stroke="#00ffff" stroke-width="1" opacity="0.8"/>
+  
+  <!-- Deep core -->
+  <circle cx="100" cy="100" r="20" fill="#000000" stroke="#1a1a2e" stroke-width="2"/>
+  
+  <!-- Core light -->
+  <circle cx="100" cy="100" r="12" fill="url(#coreGlow)" filter="url(#portalGlow)"/>
+  
+  <!-- Bright center point -->
+  <circle cx="100" cy="100" r="5" fill="#ffffff" opacity="0.8" filter="url(#portalGlow)"/>
+  
+  <!-- Energy particles around the rim -->
+  <circle cx="100" cy="15" r="2" fill="#00ffff" filter="url(#portalGlow)"/>
+  <circle cx="185" cy="100" r="2" fill="#00ffff" filter="url(#portalGlow)"/>
+  <circle cx="100" cy="185" r="2" fill="#00ffff" filter="url(#portalGlow)"/>
+  <circle cx="15" cy="100" r="2" fill="#00ffff" filter="url(#portalGlow)"/>
+  
+  <!-- Diagonal particles -->
+  <circle cx="160" cy="40" r="1.5" fill="#8b5cf6" filter="url(#portalGlow)"/>
+  <circle cx="40" cy="160" r="1.5" fill="#8b5cf6" filter="url(#portalGlow)"/>
+  <circle cx="160" cy="160" r="1.5" fill="#8b5cf6" filter="url(#portalGlow)"/>
+  <circle cx="40" cy="40" r="1.5" fill="#8b5cf6" filter="url(#portalGlow)"/>
+  
+  <!-- Floating debris/stars in vortex -->
+  <circle cx="80" cy="70" r="1" fill="url(#starParticle)" opacity="0.7"/>
+  <circle cx="120" cy="75" r="0.8" fill="url(#starParticle)" opacity="0.6"/>
+  <circle cx="110" cy="110" r="1.2" fill="url(#starParticle)" opacity="0.8"/>
+  <circle cx="85" cy="130" r="0.8" fill="url(#starParticle)" opacity="0.5"/>
+  <circle cx="125" cy="125" r="1" fill="url(#starParticle)" opacity="0.6"/>
+  
+  <!-- Concentric detail rings -->
+  <circle cx="100" cy="100" r="65" fill="none" stroke="#6366f1" stroke-width="0.5" opacity="0.5" stroke-dasharray="10,5"/>
+  <circle cx="100" cy="100" r="45" fill="none" stroke="#00d4ff" stroke-width="0.5" opacity="0.4" stroke-dasharray="8,4"/>
+  <circle cx="100" cy="100" r="28" fill="none" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5" stroke-dasharray="6,3"/>
+</svg>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 80" width="40" height="80">
+  <defs>
+    <!-- Thermometer body gradient -->
+    <linearGradient id="thermoBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="50%" style="stop-color:#312e81"/>
+      <stop offset="100%" style="stop-color:#1e1b4b"/>
+    </linearGradient>
+    
+    <!-- Mercury gradient (temperature level) -->
+    <linearGradient id="mercuryGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="50%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#ef4444"/>
+    </linearGradient>
+    
+    <!-- Bulb gradient -->
+    <radialGradient id="bulbGradient" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#f87171"/>
+      <stop offset="70%" style="stop-color:#dc2626"/>
+      <stop offset="100%" style="stop-color:#991b1b"/>
+    </radialGradient>
+    
+    <!-- Glow filter -->
+    <filter id="thermoGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Intense glow for bulb -->
+    <filter id="bulbGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Thermometer outline -->
+  <path d="M12 10 L12 55 Q12 65 20 70 Q28 65 28 55 L28 10 Q28 5 20 5 Q12 5 12 10 Z" 
+        fill="url(#thermoBody)" stroke="#4c1d95" stroke-width="1.5"/>
+  
+  <!-- Inner glass effect -->
+  <path d="M15 12 L15 55 Q15 62 20 66 Q25 62 25 55 L25 12 Q25 9 20 9 Q15 9 15 12 Z" 
+        fill="#0a0a1a" stroke="none" opacity="0.5"/>
+  
+  <!-- Mercury level (shows current temperature) -->
+  <rect x="17" y="35" width="6" height="25" rx="1" fill="url(#mercuryGradient)" filter="url(#thermoGlow)"/>
+  
+  <!-- Bulb at bottom -->
+  <circle cx="20" cy="62" r="8" fill="url(#bulbGradient)" filter="url(#bulbGlow)"/>
+  
+  <!-- Bulb highlight -->
+  <ellipse cx="17" cy="59" rx="2" ry="1.5" fill="#ffffff" opacity="0.4"/>
+  
+  <!-- Temperature scale marks -->
+  <line x1="28" y1="15" x2="32" y2="15" stroke="#6366f1" stroke-width="1"/>
+  <line x1="28" y1="25" x2="30" y2="25" stroke="#6366f1" stroke-width="0.5"/>
+  <line x1="28" y1="35" x2="32" y2="35" stroke="#6366f1" stroke-width="1"/>
+  <line x1="28" y1="45" x2="30" y2="45" stroke="#6366f1" stroke-width="0.5"/>
+  <line x1="28" y1="55" x2="32" y2="55" stroke="#6366f1" stroke-width="1"/>
+  
+  <!-- Scale labels (subtle) -->
+  <text x="34" y="17" fill="#6366f1" font-size="5" font-family="monospace">2.0</text>
+  <text x="34" y="37" fill="#6366f1" font-size="5" font-family="monospace">1.0</text>
+  <text x="34" y="57" fill="#6366f1" font-size="5" font-family="monospace">0.1</text>
+  
+  <!-- Hot indicator (top) -->
+  <circle cx="20" cy="3" r="2" fill="#ef4444" filter="url(#thermoGlow)"/>
+  
+  <!-- Cold indicator (bottom area) -->
+  <circle cx="20" cy="38" r="1.5" fill="#06b6d4" filter="url(#thermoGlow)"/>
+  
+  <!-- Current temperature indicator arrow -->
+  <path d="M10 35 L6 33 L6 37 Z" fill="#00ffff" filter="url(#thermoGlow)"/>
+</svg>

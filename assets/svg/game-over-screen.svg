@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a15"/>
+      <stop offset="50%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#0f0f23"/>
+    </linearGradient>
+    
+    <!-- Text glow -->
+    <radialGradient id="textGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ff006e;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#ff006e;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Stars gradient -->
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Explosion gradient -->
+    <radialGradient id="explosionGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:0.6"/>
+      <stop offset="30%" style="stop-color:#ff006e;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Glow filters -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="intenseGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="textShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ff006e" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#bgGradient)"/>
+  
+  <!-- Distant stars -->
+  <circle cx="50" cy="40" r="1" fill="#ffffff" opacity="0.3"/>
+  <circle cx="120" cy="25" r="0.8" fill="#ffffff" opacity="0.2"/>
+  <circle cx="200" cy="35" r="1.2" fill="#ffffff" opacity="0.4"/>
+  <circle cx="280" cy="20" r="0.8" fill="#ffffff" opacity="0.3"/>
+  <circle cx="350" cy="50" r="1" fill="#ffffff" opacity="0.2"/>
+  <circle cx="30" cy="100" r="0.8" fill="#ffffff" opacity="0.3"/>
+  <circle cx="370" cy="120" r="1" fill="#ffffff" opacity="0.2"/>
+  <circle cx="60" cy="200" r="0.8" fill="#ffffff" opacity="0.3"/>
+  <circle cx="340" cy="250" r="1" fill="#ffffff" opacity="0.2"/>
+  <circle cx="100" cy="280" r="0.8" fill="#ffffff" opacity="0.3"/>
+  <circle cx="300" cy="270" r="1" fill="#ffffff" opacity="0.2"/>
+  
+  <!-- Explosion/glow effect at center -->
+  <ellipse cx="200" cy="130" rx="100" ry="60" fill="url(#explosionGlow)" filter="url(#intenseGlow)"/>
+  
+  <!-- Debris particles -->
+  <circle cx="160" cy="110" r="2" fill="#ff006e" opacity="0.6" filter="url(#glow)"/>
+  <circle cx="240" cy="120" r="1.5" fill="#ff6b35" opacity="0.5" filter="url(#glow)"/>
+  <circle cx="180" cy="140" r="1.8" fill="#ff006e" opacity="0.4" filter="url(#glow)"/>
+  <circle cx="220" cy="100" r="1.2" fill="#8b5cf6" opacity="0.5" filter="url(#glow)"/>
+  <circle cx="200" cy="150" r="1.5" fill="#ff6b35" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- Smaller debris -->
+  <circle cx="170" cy="130" r="1" fill="#ffffff" opacity="0.4"/>
+  <circle cx="230" cy="115" r="0.8" fill="#ffffff" opacity="0.3"/>
+  <circle cx="190" cy="145" r="1" fill="#ffffff" opacity="0.4"/>
+  
+  <!-- Main "GAME OVER" text -->
+  <text x="200" y="135" font-family="Arial, sans-serif" font-size="48" font-weight="bold" 
+        fill="none" stroke="#ff006e" stroke-width="2" text-anchor="middle" filter="url(#intenseGlow)">GAME OVER</text>
+  <text x="200" y="135" font-family="Arial, sans-serif" font-size="48" font-weight="bold" 
+        fill="#ffffff" text-anchor="middle" opacity="0.9">GAME OVER</text>
+  
+  <!-- Subtitle -->
+  <text x="200" y="170" font-family="Arial, sans-serif" font-size="14" fill="#8b5cf6" text-anchor="middle" letter-spacing="2" opacity="0.8">YOUR JOURNEY HAS ENDED</text>
+  
+  <!-- Stats panel background -->
+  <rect x="120" y="190" width="160" height="70" rx="8" fill="#1a1a2e" stroke="#4c1d95" stroke-width="1" opacity="0.8"/>
+  
+  <!-- Stats labels -->
+  <text x="145" y="215" font-family="Arial, sans-serif" font-size="11" fill="#8b5cf6" opacity="0.7">DISTANCE:</text>
+  <text x="145" y="235" font-family="Arial, sans-serif" font-size="11" fill="#8b5cf6" opacity="0.7">TOKENS:</text>
+  <text x="145" y="255" font-family="Arial, sans-serif" font-size="11" fill="#8b5cf6" opacity="0.7">WARP:</text>
+  
+  <!-- Stats values (placeholder) -->
+  <text x="280" y="215" font-family="Arial, sans-serif" font-size="11" fill="#00d4ff" text-anchor="end">---</text>
+  <text x="280" y="235" font-family="Arial, sans-serif" font-size="11" fill="#00d4ff" text-anchor="end">---</text>
+  <text x="280" y="255" font-family="Arial, sans-serif" font-size="11" fill="#00d4ff" text-anchor="end">---</text>
+  
+  <!-- Divider lines -->
+  <line x1="140" y1="220" x2="280" y2="220" stroke="#4c1d95" stroke-width="0.5" opacity="0.3"/>
+  <line x1="140" y1="240" x2="280" y2="240" stroke="#4c1d95" stroke-width="0.5" opacity="0.3"/>
+  
+  <!-- Bottom decoration line -->
+  <line x1="100" y1="280" x2="300" y2="280" stroke="url(#explosionGlow)" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Corner decorations -->
+  <path d="M20 30 L40 30 L40 35 L25 35 L25 50 L20 50 Z" fill="#4c1d95" opacity="0.5"/>
+  <path d="M380 30 L360 30 L360 35 L375 35 L375 50 L380 50 Z" fill="#4c1d95" opacity="0.5"/>
+  <path d="M20 270 L40 270 L40 265 L25 265 L25 250 L20 250 Z" fill="#4c1d95" opacity="0.5"/>
+  <path d="M380 270 L360 270 L360 265 L375 265 L375 250 L380 250 Z" fill="#4c1d95" opacity="0.5"/>
+</svg>
